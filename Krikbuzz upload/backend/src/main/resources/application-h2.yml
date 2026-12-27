@@ -1,0 +1,23 @@
+# Single-container deployment: no external database. Data resets on every restart.
+server:
+  forward-headers-strategy: framework
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:krikbuzz;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:${random.uuid}${random.uuid}}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:${RENDER_EXTERNAL_URL:http://localhost:8080}}
+  simulator:
+    auto-start: true
