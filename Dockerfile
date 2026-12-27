@@ -8,6 +8,8 @@ RUN npm run build
 
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /app
+# Google's copy of Maven Central (the main site rate-limits shared build servers)
+RUN mkdir -p /root/.m2 && echo '<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2/</url></mirror></mirrors></settings>' > /root/.m2/settings.xml
 COPY backend/pom.xml .
 COPY backend/src ./src
 COPY --from=web /web/dist ./src/main/resources/static
