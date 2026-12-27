@@ -13,7 +13,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: none
     open-in-view: false
     properties:
       hibernate:
@@ -69,6 +69,9 @@ springdoc:
     operations-sorter: method
 
 management:
+  health:
+    redis:
+      enabled: ${APP_REDIS_ENABLED:false}
   endpoints:
     web:
       exposure:

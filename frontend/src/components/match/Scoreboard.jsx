@@ -65,7 +65,7 @@ export default function Scoreboard({ match }) {
                 {b.name}{b.onStrike ? ' *' : ''}
               </span>
               <span className="tabular-nums text-slate-600 dark:text-slate-300">
-                <strong>{b.runs}</strong> ({b.balls}) • {b.fours}x4 {b.sixes}x6 • SR {b.sr}
+                <strong>{b.runs}</strong> ({b.balls}) • {b.fours}x4 {b.sixes}x6 • SR {b.strikeRate?.toFixed(1)}
               </span>
             </div>
           ))}
@@ -76,7 +76,7 @@ export default function Scoreboard({ match }) {
             <div className="flex items-center justify-between">
               <span className="font-semibold">{match.bowler.name}</span>
               <span className="tabular-nums text-slate-600 dark:text-slate-300">
-                {match.bowler.overs}-{match.bowler.maidens}-{match.bowler.runs}-{match.bowler.wickets} • Econ {match.bowler.econ}
+                {match.bowler.overs} ov • {match.bowler.runs}/{match.bowler.wickets} • Econ {match.bowler.economy?.toFixed(2)}
               </span>
             </div>
           )}

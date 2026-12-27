@@ -328,7 +328,8 @@ public class SimulatorService {
     private MatchEntity createNewMatch(SimulatorState state, Instant now) {
         matchRepository.findByPublicId(MatchService.DEMO_PUBLIC_ID).ifPresent(old -> {
             old.setPublicId(null);
-            matchRepository.save(old);
+            // Flush now: the IDENTITY insert below runs immediately and would clash on public_id
+            matchRepository.saveAndFlush(old);
         });
 
         MatchEntity match = new MatchEntity(MatchService.DEMO_PUBLIC_ID, DEFAULT_TEAM_A, DEFAULT_TEAM_B, MatchStatus.PRE_INNINGS);

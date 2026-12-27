@@ -1,25 +1,36 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Radio, Sparkles, Trophy, MessageSquare } from 'lucide-react';
-import { INITIAL_MOCK_MATCH } from '../data/mockMatchData';
+import { useEffect, useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../services/api';
 
 export default function HomePage() {
-  const match = INITIAL_MOCK_MATCH;
+  const { isAuthenticated } = useAuth();
+  const [match, setMatch] = useState(null);
+
+  useEffect(() => {
+    setMatch(null);
+    if (!isAuthenticated) return;
+    apiFetch('/api/matches/demo').then(setMatch).catch(() => setMatch(null));
+  }, [isAuthenticated]);
 
   return (
     <div className="space-y-8">
       <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-pitch-900 text-white p-6 sm:p-10 shadow-lg">
         <div className="flex flex-wrap items-center gap-2 mb-4">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/30">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
-            LIVE NOW
-          </span>
+          {match?.status === 'LIVE' && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/30">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+              LIVE NOW
+            </span>
+          )}
           <span className="text-xs text-slate-300">T20 Match • Public ID: demo</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              {match.teamA} vs {match.teamB}
+              {match ? `${match.teamA} vs ${match.teamB}` : 'India vs Australia'}
             </h1>
             <p className="text-slate-300 mt-2 text-sm sm:text-base max-w-xl">
               Real-time ball-by-ball simulation, AI commentary, over-by-over predictions, and fact-grounded match Q&A.
@@ -27,13 +38,23 @@ export default function HomePage() {
           </div>
 
           <div className="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-5 min-w-[240px]">
-            <p className="text-xs uppercase tracking-wider text-slate-300">{match.battingTeam} Batting</p>
-            <p className="text-3xl font-extrabold mt-1">
-              {match.runs}/{match.wickets} <span className="text-base font-medium text-slate-300">({match.oversDisplay})</span>
-            </p>
-            <p className="text-xs text-amber-300 mt-1">
-              Target {match.target} • Need {match.runsNeeded} off {match.ballsRemaining}
-            </p>
+            {match ? (
+              <>
+                <p className="text-xs uppercase tracking-wider text-slate-300">{match.battingTeam} Batting</p>
+                <p className="text-3xl font-extrabold mt-1">
+                  {match.runs}/{match.wickets} <span className="text-base font-medium text-slate-300">({match.oversDisplay})</span>
+                </p>
+                {match.target && (
+                  <p className="text-xs text-amber-300 mt-1">
+                    Target {match.target} • Need {match.runsNeeded} off {match.ballsRemaining}
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="text-sm text-slate-300">
+                {isAuthenticated ? 'No match running yet.' : 'Sign in to see the live score.'}
+              </p>
+            )}
             <Link
               to="/match/demo"
               className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-pitch-500 hover:bg-pitch-600 text-white font-semibold text-sm transition"

@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
-import org.springframework.web.util.HtmlUtils;
 
 import java.time.Duration;
 import java.util.Collections;
@@ -78,11 +77,10 @@ public class ChatService {
                     "Message rejected by moderation filter.");
         }
 
-        String escaped = HtmlUtils.htmlEscape(rawContent);
         MatchEntity match = matchService.getActiveDemoMatch();
 
         ChatMessage saved = chatMessageRepository.save(
-                new ChatMessage(match.getId(), user.getId(), user.getUsername(), escaped)
+                new ChatMessage(match.getId(), user.getId(), user.getUsername(), rawContent)
         );
         ChatMessageDto dto = toDto(saved);
 

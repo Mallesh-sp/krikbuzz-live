@@ -55,6 +55,11 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
+                        // Built frontend, served from this app in the single-container deployment
+                        .requestMatchers(HttpMethod.GET,
+                                "/", "/index.html", "/assets/**", "/manifest.json", "/sw.js", "/favicon.ico",
+                                "/login", "/register", "/match/demo", "/admin", "/profile"
+                        ).permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )

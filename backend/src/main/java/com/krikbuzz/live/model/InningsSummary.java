@@ -20,7 +20,7 @@ public class InningsSummary {
     @Column(name = "summary_text", nullable = false, columnDefinition = "TEXT")
     private String summaryText;
 
-    @Column(name = "highlights_json", nullable = false, columnDefinition = "JSON")
+    @Column(name = "highlights_json", nullable = false, columnDefinition = "TEXT")
     private String highlightsJson;
 
     @Column(name = "created_at", nullable = false)

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 export default function ScorecardTabs({ scorecard }) {
-  const [activeTab, setActiveTab] = useState('innings2');
+  const [activeTab, setActiveTab] = useState(scorecard?.innings2?.batters.length ? 'innings2' : 'innings1');
   const current = scorecard?.[activeTab];
 
   if (!current) return null;

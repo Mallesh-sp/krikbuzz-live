@@ -59,3 +59,8 @@ k6 run k6/ws-load-test.js
 - **Free-Tier Impact on Live Demo**:
   - **Render Free Tier** spins down after ~15 minutes of inactivity. The first request after sleep takes **30–60 seconds** to cold-start and also pauses the in-memory `@Scheduled` simulator tick until the container wakes up (it automatically resumes from `simulator_state` in the DB once awake).
   - **Gemini API Free Tier** enforces strict requests-per-minute limits; Krikbuzz Live mitigates this by calling AI commentary only on key events (`FOUR`, `SIX`, `WICKET`) via a bounded async queue and falling back to template commentary / local moderation filter when rate-limited.
+
+## One-link deployment (no database setup)
+The root `Dockerfile` builds the frontend and backend into one service that uses an in-memory H2 database.
+On Render: New > Web Service > pick this repo and branch > Runtime: Docker > Instance type: Free.
+Scores, accounts and predictions reset whenever the service restarts.
