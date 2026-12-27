@@ -3,12 +3,13 @@ package com.krikbuzz.live.service;
 import com.krikbuzz.live.model.BallOutcome;
 import org.springframework.stereotype.Component;
 
-import java.util.random.RandomGenerator;
+import java.util.Random;
 
 @Component
 public class BallOutcomeGenerator {
 
-    private final RandomGenerator random = RandomGenerator.getDefault();
+    // Avoid optional random providers in reduced Java runtimes.
+    private final Random random = new Random();
 
     /**
      * Generates realistic T20 delivery outcomes (sum = 100):
